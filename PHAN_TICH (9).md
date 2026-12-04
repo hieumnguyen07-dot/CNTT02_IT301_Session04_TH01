@@ -45,6 +45,6 @@ total_points([45000, 120000, 59000])
 
 - Chuyện gì xảy ra: Chương trình sẽ ném ra ngoại lệ RecursionError: maximum recursion depth exceeded và dừng đột ngột khi gọi các hàm đệ quy (total_points, count_big, largest) trên danh sách 5.000 hóa đơn.
 - Vì sao:
-  1. Vượt quá giới hạn ngăn xếp đệ quy của Python: Mặc định, trình thông dịch Python giới hạn độ sâu lời gọi đệ quy (sys.getrecursionlimit()) ở mức 1.000 khung gọi (stack frames) để bảo vệ bộ nhớ. Với 5.000 hóa đơn, các hàm phải gọi lồng nhau sâu tới 5.001 mức trước khi chạm trường hợp cơ sở, dẫn đến tràn ngăn xếp.
-  2. Tốn bộ nhớ và giảm hiệu năng do cắt lát list (bills[1:]): Ở mỗi tầng đệ quy, biểu thức bills[1:] phải cấp phát một bản sao danh sách mới có kích thước lần lượt là 4.999, 4.998, ..., 1 phần tử, khiến độ phức tạp thời gian tăng lên O(N^2) và tiêu tốn bộ nhớ không cần thiết.
-'@ | Set-Content -Path "PHAN_TICH.md" -Encoding UTF8
+  1. Vượt quá giới hạn ngăn xếp đệ quy của Python: Mặc định, trình thông dịch Python giới hạn độ sâu lời gọi đệ quy ở mức 1.000 khung gọi để bảo vệ bộ nhớ. Với 5.000 hóa đơn, các hàm phải gọi lồng nhau sâu tới 5.001 mức trước khi chạm trường hợp cơ sở, dẫn đến tràn ngăn xếp.
+  2. Tốn bộ nhớ và giảm hiệu năng do cắt lát list : Ở mỗi tầng đệ quy, biểu thức bills phải cấp phát một bản sao danh sách mới có kích thước lần lượt là 4.999, 4.998, ..., 1 phần tử, khiến độ phức tạp thời gian tăng lên O(N^2) và tiêu tốn bộ nhớ không cần thiết.
+
